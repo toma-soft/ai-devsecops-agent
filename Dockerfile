@@ -27,6 +27,15 @@ USER 10001:10001
 
 EXPOSE 8080
 
+ENV RUNTIME_URL=http://127.0.0.1:11434 \
+    MODEL_NAME=test-model \
+    LLM_TIMEOUT_SECONDS=60 \
+    LLM_LOG_RAW_RESPONSE=false \
+    LLM_LOG_RAW_RESPONSE_MAX_CHARS=2000 \
+    LLM_MAX_OUTPUT_TOKENS=2048 \
+    LLM_CONTEXT_LENGTH=4096 \
+    LLM_MAX_VALIDATION_RETRIES=2
+
 # Check application health
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"]
