@@ -1,0 +1,25 @@
+name: Container Release
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+
+    uses: toma-soft/github-actions/.github/workflows/container-release.yml@main
+
+    with:
+      image-name: ghcr.io/toma-soft/ai-devsecops-agent
+      image-tag: sha-${{ github.sha }}
+      certificate-identity: https://github.com/toma-soft/github-actions/.github/workflows/container-release.yml@refs/heads/main
