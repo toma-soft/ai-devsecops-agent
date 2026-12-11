@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    uses: toma-soft/github-actions/.github/workflows/gitleaks.yml@main
+
+  sca:
+    uses: toma-soft/github-actions/.github/workflows/trivy-sca.yml@main
+
+  misconfig:
+    uses: toma-soft/github-actions/.github/workflows/trivy-misconfig.yml@main
+
+  sast:
+    uses: toma-soft/github-actions/.github/workflows/semgrep.yml@main
+
+  python:
+    uses: toma-soft/github-actions/.github/workflows/python-ci.yml@main
+    with:
+      python-version: "3.12"
+      coverage-source: "."
+      coverage-threshold: 0
+
+  container:
+    uses: toma-soft/github-actions/.github/workflows/container-ci.yml@main
