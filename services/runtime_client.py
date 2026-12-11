@@ -1,7 +1,7 @@
 import logging
 import os
-import httpx
 
+import httpx
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -9,10 +9,11 @@ RUNTIME_URL = os.environ["RUNTIME_URL"]
 MODEL_NAME = os.environ["MODEL_NAME"]
 
 LLM_TIMEOUT_SECONDS = float(os.environ["LLM_TIMEOUT_SECONDS"])
-LLM_LOG_RAW_RESPONSE = (os.environ["LLM_LOG_RAW_RESPONSE"].lower() == "true")
+LLM_LOG_RAW_RESPONSE = os.environ["LLM_LOG_RAW_RESPONSE"].lower() == "true"
 LLM_LOG_RAW_RESPONSE_MAX_CHARS = int(os.environ["LLM_LOG_RAW_RESPONSE_MAX_CHARS"])
 LLM_MAX_OUTPUT_TOKENS = int(os.environ["LLM_MAX_OUTPUT_TOKENS"])
 LLM_CONTEXT_LENGTH = int(os.environ["LLM_CONTEXT_LENGTH"])
+
 
 async def call_llm(prompt: str, response_schema: dict) -> str:
     async with httpx.AsyncClient(timeout=LLM_TIMEOUT_SECONDS) as client:

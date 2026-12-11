@@ -17,7 +17,6 @@ from services.prompt_builder import (
     load_prompt_template,
 )
 
-
 app = FastAPI(title="AI DevOps Agent", version="0.0.1")
 
 

@@ -6,12 +6,9 @@ from pydantic import ValidationError
 from models.analysis import AnalyzeResponse
 from services.runtime_client import call_llm
 
-
 logger = logging.getLogger("uvicorn.error")
 
-LLM_MAX_VALIDATION_RETRIES = int(
-    os.environ["LLM_MAX_VALIDATION_RETRIES"]
-)
+LLM_MAX_VALIDATION_RETRIES = int(os.environ["LLM_MAX_VALIDATION_RETRIES"])
 
 
 class LLMOutputValidationError(Exception):
@@ -25,9 +22,7 @@ def format_validation_errors(exc: ValidationError) -> str:
         location = ".".join(str(part) for part in error["loc"])
         message = error["msg"]
 
-        errors.append(
-            f"- {location}: {message}"
-        )
+        errors.append(f"- {location}: {message}")
 
     return "\n".join(errors)
 
@@ -74,6 +69,7 @@ Do not return Markdown.
 Do not include explanations before or after the JSON.
 """.strip()
 
+
 async def generate_validated_analysis(
     prompt: str,
 ) -> AnalyzeResponse:
@@ -111,6 +107,4 @@ async def generate_validated_analysis(
                 exc,
             )
 
-    raise LLMOutputValidationError(
-        "LLM response failed validation"
-    )
+    raise LLMOutputValidationError("LLM response failed validation")

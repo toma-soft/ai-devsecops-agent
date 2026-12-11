@@ -1,5 +1,4 @@
 from enum import Enum
-from typing import Optional
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -22,11 +21,11 @@ class AnalyzeRequest(BaseModel):
         min_length=1,
         description="Raw logs or log excerpt",
     )
-    metrics: Optional[str] = Field(
+    metrics: str | None = Field(
         default=None,
         description="Optional metrics, alerts, or monitoring snippets",
     )
-    context: Optional[str] = Field(
+    context: str | None = Field(
         default=None,
         description="Optional operational or architecture context",
     )
@@ -67,10 +66,10 @@ class AnalyzeResponse(BaseModel):
     )
 
     @field_validator(
-    "key_findings",
-    "probable_causes",
-    "recommended_checks",
-    "suggested_commands",
+        "key_findings",
+        "probable_causes",
+        "recommended_checks",
+        "suggested_commands",
     )
     @classmethod
     def validate_list_items(cls, values: list[str]) -> list[str]:
@@ -82,7 +81,7 @@ class AnalyzeResponse(BaseModel):
         unique_values = list(dict.fromkeys(cleaned))
 
         return unique_values
-    
+
     @field_validator("suggested_commands")
     @classmethod
     def validate_suggested_commands(cls, commands: list[str]) -> list[str]:

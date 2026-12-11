@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 PROMPT_PATH = Path("prompts/incident_analysis.txt")
 
 
